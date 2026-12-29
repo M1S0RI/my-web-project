@@ -1,11 +1,15 @@
+// 1. Підключення та перевірка
 console.log("JS connected!");
 
+// 2. Дані та шаблонні рядки
 const projects = [
-  { id: 1, title: "Капітальний ремонт трактора та навісного", tech: "Агротехніка / Гідравліка" },
-  { id: 2, title: "Діагностика та ремонт авто", tech: "OBD2 / Електрика" },
-  { id: 3, title: "Сервіс смартфонів, планшетів і ноутбуків", tech: "Пайка / Дисплеї" },
-  { id: 4, title: "Оранка та підготовка до посівної", tech: "Землеробство / Плуг" }
+  { id: 1, title: "Сайт-візитка", tech: "HTML/CSS" },
+  { id: 2, title: "Todo App", tech: "JavaScript" },
+  { id: 3, title: "Портфоліо", tech: "HTML/CSS/JS" }
 ];
+
+console.log(projects[0]);
+console.log(projects[0].title);
 
 function createProjectCard(project) {
   return `
@@ -16,6 +20,9 @@ function createProjectCard(project) {
   `;
 }
 
+console.log(createProjectCard(projects[0]));
+
+// 3–4. Рендеринг списку (варіант з map)
 const container = document.querySelector('#projects-container');
 
 function renderProjects(list) {
@@ -33,19 +40,23 @@ function renderProjects(list) {
 
 renderProjects(projects);
 
+// 5. Реалізація пошуку (filter)
 const searchInput = document.querySelector('#search-input');
 
 if (searchInput) {
   searchInput.addEventListener('input', () => {
     const value = searchInput.value.trim().toLowerCase();
+
     const filtered = projects.filter(project =>
       project.title.toLowerCase().includes(value) ||
       project.tech.toLowerCase().includes(value)
     );
+
     renderProjects(filtered);
   });
 }
 
+// Перемикач теми з localStorage
 const THEME_STORAGE_KEY = 'selected-theme';
 const themeBtn = document.querySelector('#theme-toggle');
 const bodyElement = document.body;
@@ -62,24 +73,35 @@ if (themeBtn) {
   });
 }
 
+// Модальне вікно (відкриття, закриття і Escape)
 const openBtn = document.querySelector('#open-modal');
 const closeBtn = document.querySelector('#close-modal');
 const modal = document.querySelector('#modal');
 
 if (openBtn && closeBtn && modal) {
-  openBtn.addEventListener('click', () => modal.classList.add('is-open'));
-  closeBtn.addEventListener('click', () => modal.classList.remove('is-open'));
+  openBtn.addEventListener('click', () => {
+    modal.classList.add('is-open');
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('is-open');
+  });
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') modal.classList.remove('is-open');
+    if (event.key === 'Escape') {
+      modal.classList.remove('is-open');
+    }
   });
 }
 
+// Валідація форми
 const form = document.querySelector('#contact-form');
 const nameInput = document.querySelector('#user-name');
 
 if (form && nameInput) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+
     if (nameInput.value.trim().length < 2) {
       alert("Ім'я має містити щонайменше 2 символи");
     } else {
